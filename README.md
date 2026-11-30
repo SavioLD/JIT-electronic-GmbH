@@ -226,20 +226,28 @@ Gestaltet komplett im Auftritt von **Fachkräfte Kompass**
 - **Arbeitgeber** wird in den Creatives nicht genannt (Absender ist FK); der
   Name steht auf der Karriereseite
 
-**18 Dateien** = 2 Stellen × 3 Motive × 3 Formate:
+**18 Dateien** = 2 Stellen × 3 Motive × 3 Formate. Schema einer klassischen
+Recruiting-Anzeige: großes JIT-Foto · Hook in Versalien · schräger
+hellblauer Balken mit der Stelle · 3 Benefits als grüne Haken · grüner
+Button „Jetzt in 60 Sek. bewerben“ · Sticker „Ohne Lebenslauf“.
 
-| Motiv | Ansatz |
-|-------|--------|
-| `1-stelle` | „Wir suchen dich!“ – Stellentitel als Hauptaussage (riesig „Kabelkonfektion“ / „Vergusstechnik“), Benefits als weiße Karten, großer CTA |
-| `2-benefits` | „Deine Vorteile als …“ – die vier Benefits groß als Liste, Stelle im hellblauen Banner |
-| `3-check` | Qualifizierer: großer Stellentitel + K.-o.-Kriterien als grüne Haken + Benefits – filtert auf Qualität statt Masse |
+| Motiv | Hook | Foto Kabelkonfektion / Vergusstechnik |
+|-------|------|----------------------------------------|
+| `1-wir-suchen-dich` | WIR SUCHEN DICH! | `Kabelkonfektion_DSC1816` / `64A2461` |
+| `2-gleitzeit` | DEIN NEUER JOB MIT GLEITZEIT! | `C2A9828` / `Verguss_64A2465` |
+| `3-crimpen-loeten` / `3-2k-verguss` | DU KANNST CRIMPEN & LÖTEN? / DU KANNST 2K-VERGUSS? | `64A2586` / `VERGUSS_2` |
 
-Alle Motive tragen den grünen „In nur 60 Sek. bewerben“-Sticker (FK-Grün)
-und unter dem CTA „Ohne Lebenslauf · Ohne Anschreiben“.
+**Ansehen & herunterladen:** `https://saviold.github.io/JIT-electronic-GmbH/creatives/`
+(alle Bilder, Download je Datei, ZIP mit allen 18 Dateien:
+`creatives/creatives-jit-electronic.zip`).
+
+Die Website-Fotos werden für die Creatives hochwertig vergrößert (Lanczos +
+leichtes Nachschärfen, Zwischenstand in `creatives/.cache/`, nicht im Repo);
+die Originale in `bilder/website/` bleiben unverändert.
 
 | Format | Größe | Hinweis |
 |--------|-------|---------|
-| `story` | 1080 × 1920 | Text/Logo/Sticker nur zwischen 270 px und 1536 px (Meta-Safe-Zones); das Foto läuft randlos oben, das FK-Logo sitzt auf einer dunklen Plakette |
+| `story` | 1080 × 1920 | Text/Logo/Sticker nur zwischen 270 px und 1536 px (Meta-Safe-Zones); Foto randlos oben, FK-Logo auf dunkler Plakette |
 | `post` | 1080 × 1350 | 4:5 Feed |
 | `quer` | 1200 × 628 | 1,91:1 Feed/Link-Anzeige |
 
@@ -251,8 +259,9 @@ Neu rendern (z. B. nach Text- oder Fotowechsel):
 node creatives/build.cjs
 ```
 
-Das Skript prüft beim Rendern automatisch, dass kein Text aus dem Format
-oder aus der Story-Safe-Zone ragt, und meldet Auffälligkeiten.
+Das Skript passt Hook und Stellenwort automatisch in die Breite ein, prüft,
+dass kein Text aus dem Format oder der Story-Safe-Zone ragt, und erzeugt
+am Ende das ZIP neu.
 
 Werbetexte: `creatives/werbetexte.md` – je Stelle 3 Varianten (Benefit /
 Berufsbild / Problem-Lösung), mit jedem Creative kombinierbar.
