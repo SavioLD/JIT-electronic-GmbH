@@ -219,26 +219,22 @@ Gestaltet komplett im Auftritt von **Fachkräfte Kompass**
   der FK-Seite)
 - **Schrift:** Plus Jakarta Sans (`creatives/fonts/`, identische Datei wie auf
   der FK-Website)
-- **Farben:** FK-Palette – Navy `#0F1B2D`, Blau `#2B59C3`, Hellblau `#7FA2F0`,
-  Grün `#5BD69A` (Live-Punkt)
-- **Stil:** Pill-Label, Headline weiß + hellblau, Kompass-Orbits, Foto mit
-  versetztem Rahmen, schwebende Info-Karten, hellblauer CTA
+- **Farben:** nur FK-Palette – Navy `#0F1B2D`, Blau `#2B59C3`, Hellblau `#7FA2F0`, Weiß
 - **Arbeitgeber** wird in den Creatives nicht genannt (Absender ist FK); der
   Name steht auf der Karriereseite
 
-**18 Dateien** = 2 Stellen × 3 Motive × 3 Formate. Schema einer klassischen
-Recruiting-Anzeige: großes JIT-Foto · Hook in Versalien · schräger
-hellblauer Balken mit der Stelle · 3 Benefits als grüne Haken · grüner
-Button „Jetzt in 60 Sek. bewerben“ · Sticker „Ohne Lebenslauf“.
+**12 Dateien** = 2 Stellen × 2 Varianten × 3 Formate. Schlicht in den
+Fachkräfte-Kompass-Farben (Navy, Blau, Hellblau, Weiß): großes JIT-Foto ·
+Hook in Versalien · schräger blauer Balken mit der Stelle · 3 Benefits als
+hellblaue Haken · hellblauer Button „Jetzt in 60 Sek. bewerben“.
 
-| Motiv | Hook | Foto Kabelkonfektion / Vergusstechnik |
-|-------|------|----------------------------------------|
+| Variante | Hook | Foto Kabelkonfektion / Vergusstechnik |
+|----------|------|----------------------------------------|
 | `1-wir-suchen-dich` | WIR SUCHEN DICH! | `Kabelkonfektion_DSC1816` / `64A2461` |
 | `2-gleitzeit` | DEIN NEUER JOB MIT GLEITZEIT! | `C2A9828` / `Verguss_64A2465` |
-| `3-crimpen-loeten` / `3-2k-verguss` | DU KANNST CRIMPEN & LÖTEN? / DU KANNST 2K-VERGUSS? | `64A2586` / `VERGUSS_2` |
 
 **Ansehen & herunterladen:** `https://saviold.github.io/JIT-electronic-GmbH/creatives/`
-(alle Bilder, Download je Datei, ZIP mit allen 18 Dateien:
+(alle Bilder, Download je Datei, ZIP mit allen 12 Dateien:
 `creatives/creatives-jit-electronic.zip`).
 
 Die Website-Fotos werden für die Creatives hochwertig vergrößert (Lanczos +
@@ -261,7 +257,7 @@ node creatives/build.cjs
 
 Das Skript passt Hook und Stellenwort automatisch in die Breite ein, prüft,
 dass kein Text aus dem Format oder der Story-Safe-Zone ragt, und erzeugt
-am Ende das ZIP neu.
+am Ende ZIP und Download-Seite (`creatives/index.html`) neu.
 
 Werbetexte: `creatives/werbetexte.md` – je Stelle 3 Varianten (Benefit /
 Berufsbild / Problem-Lösung), mit jedem Creative kombinierbar.

@@ -28,7 +28,8 @@ const TMP  = path.join(HERE, '.render.html');
 const CACHE = path.join(HERE, '.cache');
 const FILTER = process.argv[2] || '';
 
-const FK = { navy:'#0F1B2D', navy2:'#0B1220', blau:'#2B59C3', hell:'#7FA2F0', hell2:'#C9D8FA', gruen:'#5BD69A', weiss:'#FFFFFF' };
+/* Nur FK-Farben: Navy, Blau, Hellblau, Weiß */
+const FK = { navy:'#0F1B2D', navy2:'#0B1220', blau:'#2B59C3', hell:'#7FA2F0', hell2:'#C9D8FA', weiss:'#FFFFFF' };
 
 const FONT = `@font-face{font-family:"PJS";font-weight:400 800;font-display:block;src:url(data:font/woff2;base64,${
   fs.readFileSync(path.join(HERE, 'fonts', 'plus-jakarta-sans-var.woff2')).toString('base64')}) format("woff2")}`;
@@ -75,13 +76,11 @@ const STELLEN = [
     motive:[
       { key:'wir-suchen-dich', hook:['Wir suchen', 'dich!'],          f:'Kabelkonfektion_DSC1816.jpg', pos:'40% 45%' },
       { key:'gleitzeit',       hook:['Dein neuer Job', 'mit Gleitzeit!'], f:'C2A9828.jpg',              pos:'60% 50%' },
-      { key:'crimpen-loeten',  hook:['Du kannst', 'crimpen & löten?'], f:'64A2586.jpg',                 pos:'50% 40%' }
     ] },
   { key:'vergusstechnik', stelle:'Vergusstechnik',
     motive:[
       { key:'wir-suchen-dich', hook:['Wir suchen', 'dich!'],          f:'64A2461.jpg',         pos:'55% 50%' },
       { key:'gleitzeit',       hook:['Dein neuer Job', 'mit Gleitzeit!'], f:'Verguss_64A2465.jpg', pos:'50% 40%' },
-      { key:'2k-verguss',      hook:['Du kannst', '2K-Verguss?'],     f:'VERGUSS_2.jpg',       pos:'50% 55%' }
     ] }
 ];
 
@@ -98,7 +97,6 @@ const balken = (s) => `<div class="balken"><small>Fertigungsmitarbeiter/in (m/w/
 const ort    = () => `<div class="ort">${ic('pin')}${ORT}</div>`;
 const haken  = () => `<ul class="haken">${BENEFITS.map(t => `<li><span class="ck">${ic('check')}</span>${t}</li>`).join('')}</ul>`;
 const cta    = () => `<div class="cta">Jetzt in 60 Sek. bewerben${ic('arrow')}</div>`;
-const sticker= () => `<div class="sticker"><b>Ohne</b>Lebens&shy;lauf</div>`;
 const logo   = () => `<div class="logobox">${LOGO}</div>`;
 
 function html(fmt, s, m) {
@@ -107,10 +105,10 @@ function html(fmt, s, m) {
   let body;
   if (fmt === 'quer') {
     body = `<div class="qphoto" style="${bild}"></div><div class="qshade"></div>
-      <div class="qtext">${logo()}${hook(m.hook)}${balken(s)}${haken()}${cta()}</div>${sticker()}`;
+      <div class="qtext">${logo()}${hook(m.hook)}${balken(s)}${haken()}${cta()}</div>`;
   } else {
     body = `<div class="photo" style="height:${f.photoH}px;${bild}"></div><div class="shade" style="height:${f.photoH}px"></div>
-      ${logo()}${sticker()}
+      ${logo()}
       <div class="stack">${hook(m.hook)}${balken(s)}${ort()}${haken()}${cta()}</div>`;
   }
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><style>${css(fmt, f)}</style></head><body>${body}</body></html>`;
@@ -140,12 +138,6 @@ body{position:relative;font-family:"PJS",sans-serif;color:${FK.weiss};-webkit-fo
   background:rgba(15,27,45,.8);backdrop-filter:blur(6px)}
 .logo{display:block;height:${z.logo}px;width:auto;color:#fff}
 
-/* Sticker oben rechts auf dem Foto */
-.sticker{position:absolute;z-index:3;right:${z.pad - 4}px;top:${f.safe[0] + z.st * .1 + (fmt === 'story' ? 12 : 0)}px;width:${z.st}px;height:${z.st}px;border-radius:50%;
-  background:${FK.gruen};color:${FK.navy};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  font-weight:800;font-size:${z.st * .15}px;line-height:1.02;letter-spacing:-.01em;transform:rotate(12deg);
-  box-shadow:0 0 0 ${z.st * .05}px rgba(91,214,154,.3),0 ${z.st * .08}px ${z.st * .22}px rgba(0,0,0,.45)}
-.sticker b{font-size:${z.st * .24}px;text-transform:uppercase;letter-spacing:-.03em}
 
 .stack{position:absolute;z-index:2;left:${z.pad}px;right:${z.pad}px;bottom:${bottom}px;display:flex;flex-direction:column;gap:${z.gap}px}
 .stack .cta{margin-top:${z.gap * .6}px}
@@ -159,8 +151,8 @@ body{position:relative;font-family:"PJS",sans-serif;color:${FK.weiss};-webkit-fo
 
 /* Schräger Balken mit der Stelle */
 .balken{align-self:flex-start;max-width:100%;transform:rotate(-2.2deg);transform-origin:left center;margin:${z.gap * .3}px 0 ${z.gap * .2}px -${z.pad * .35}px;
-  background:${FK.hell};color:${FK.navy};padding:${z.big * .16}px ${z.big * .3}px ${z.big * .2}px;border-radius:${z.big * .12}px;
-  box-shadow:${z.big * .08}px ${z.big * .08}px 0 ${FK.blau},0 ${z.big * .2}px ${z.big * .5}px rgba(0,0,0,.4)}
+  background:${FK.blau};color:${FK.weiss};padding:${z.big * .16}px ${z.big * .3}px ${z.big * .2}px;border-radius:${z.big * .12}px;
+  box-shadow:0 ${z.big * .2}px ${z.big * .5}px rgba(0,0,0,.4)}
 .balken small{display:block;font-size:${z.sm}px;font-weight:700;letter-spacing:-.01em;opacity:.85}
 .balken b{display:block;white-space:nowrap;font-size:${z.big}px;font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.98}
 .balken span{font-size:${z.mwd}px;font-weight:800;margin-left:${z.mwd * .35}px;white-space:nowrap}
@@ -171,13 +163,13 @@ body{position:relative;font-family:"PJS",sans-serif;color:${FK.weiss};-webkit-fo
 /* Benefits als dicke Haken */
 .haken{list-style:none;display:grid;gap:${z.li * .36}px}
 .haken li{display:flex;align-items:center;gap:${z.li * .45}px;font-size:${z.li}px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
-.ck{flex:0 0 auto;width:${z.ck}px;height:${z.ck}px;border-radius:50%;display:grid;place-items:center;background:${FK.gruen};color:${FK.navy}}
+.ck{flex:0 0 auto;width:${z.ck}px;height:${z.ck}px;border-radius:50%;display:grid;place-items:center;background:${FK.hell};color:${FK.navy}}
 .ck .ic{width:${z.ck * .58}px;height:${z.ck * .58}px;stroke-width:3.4}
 
-/* Knalliger Button */
-.cta{display:flex;align-items:center;justify-content:center;gap:${z.cta * .4}px;background:${FK.gruen};color:${FK.navy};font-weight:800;
+/* Button wie auf der FK-Seite: Hellblau, Navy-Schrift */
+.cta{display:flex;align-items:center;justify-content:center;gap:${z.cta * .4}px;background:${FK.hell};color:${FK.navy};font-weight:800;
   font-size:${z.cta}px;letter-spacing:-.02em;text-transform:uppercase;padding:${z.cta * .6}px ${z.cta * .8}px;border-radius:${z.cta * .5}px;
-  box-shadow:0 0 0 ${z.cta * .2}px rgba(91,214,154,.25),0 ${z.cta * .45}px ${z.cta * 1.2}px rgba(0,0,0,.45)}
+  box-shadow:0 0 0 ${z.cta * .2}px rgba(127,162,240,.22),0 ${z.cta * .45}px ${z.cta * 1.2}px rgba(0,0,0,.45)}
 .cta .ic{width:${z.cta * 1.05}px;height:${z.cta * 1.05}px;stroke-width:3}
 
 /* Querformat: Foto rechts, Text links */
@@ -186,9 +178,38 @@ ${fmt === 'quer' ? `
 .qshade{position:absolute;inset:0;background:linear-gradient(90deg,${FK.navy} 0%,${FK.navy} 38%,rgba(15,27,45,.85) 48%,rgba(15,27,45,.15) 72%,rgba(15,27,45,0) 100%)}
 .qtext{position:absolute;z-index:2;left:${z.pad}px;top:${f.safe[0]}px;bottom:${f.h - f.safe[1]}px;width:58%;display:flex;flex-direction:column;justify-content:space-between}
 .qtext .logobox{position:static;align-self:flex-start;padding:0;background:none;backdrop-filter:none}
-.qtext .cta{align-self:flex-start}
-.sticker{top:auto;bottom:${z.pad + 6}px;right:${z.pad + 6}px}` : ''}
+.qtext .cta{align-self:flex-start}` : ''}
 `;
+}
+
+/* ---------- Download-Seite (creatives/index.html) ---------- */
+function galerie(dateien) {
+  const FMT = { story:'Story · 1080×1920', post:'Post · 1080×1350', quer:'Querformat · 1200×628' };
+  const esc = (t) => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const sec = STELLEN.map(s => `<section><h2>Fertigungsmitarbeiter/in ${s.stelle} (m/w/d)</h2>` + s.motive.map((m, i) => {
+    const cells = Object.keys(FORMATE).map(fm => { const fn = `${s.key}-${i + 1}-${m.key}-${fm}.png`;
+      return dateien.includes(fn) ? `<figure class="c ${fm}"><a href="${fn}" target="_blank" rel="noopener"><img src="${fn}" alt="${esc(s.stelle)} – ${FMT[fm]}" loading="lazy"></a><figcaption><span>${FMT[fm]}</span><a class="dl" href="${fn}" download>Download</a></figcaption></figure>` : ''; }).join('');
+    return `<h3>Variante ${i + 1}: „${m.hook.join(' ')}“</h3><div class="row">${cells}</div>`; }).join('') + `</section>`).join('');
+  return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Creatives Download</title><style>
+:root{--bg:#F6F7F9;--card:#fff;--ink:#0F1B2D;--mute:#4A5568;--line:#DDE2E9;--accent:#2B59C3;--btn:#7FA2F0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--card:#121B2C;--ink:#E8ECF2;--mute:#A3AEBF;--line:#26324A;--accent:#9DB8F5}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 60px}
+.wrap{max-width:1180px;margin:0 auto}header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:24px}
+h1{font-size:24px;letter-spacing:-.02em}p.lead{color:var(--mute);margin-top:4px}
+.zip{display:inline-flex;align-items:center;background:var(--btn);color:#0F1B2D;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none}
+.zip.alt{background:transparent;color:var(--accent);border:1.5px solid var(--line)}
+section{margin-top:30px}h2{font-size:19px}h3{font-size:14px;color:var(--mute);font-weight:700;margin:16px 0 10px}
+.row{display:grid;grid-template-columns:.9fr 1.1fr 1.6fr;gap:14px;align-items:start}
+@media(max-width:760px){.row{grid-template-columns:1fr 1fr}.c.quer{grid-column:1/-1}}
+figure.c{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#0F1B2D}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;font-size:12.5px;color:var(--mute)}
+.dl{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+</style></head><body><div class="wrap"><header><div><h1>Creatives · Meta Ads</h1>
+<p class="lead">JIT electronic GmbH im Auftritt von Fachkräfte Kompass · ${dateien.length} Dateien</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="zip" href="creatives-jit-electronic.zip" download>Alle als ZIP herunterladen</a><a class="zip alt" href="werbetexte.md" target="_blank" rel="noopener">Werbetexte</a></div></header>
+${sec}</div></body></html>`;
 }
 
 /* =====================================================================
@@ -223,15 +244,14 @@ ${fmt === 'quer' ? `
     }, f.w);
     const check = await page.evaluate(([safe, W]) => {
       const out = [];
-      document.querySelectorAll('.hook,.balken,.ort,.haken li,.cta,.logobox,.sticker').forEach(el => {
+      document.querySelectorAll('.hook,.balken,.ort,.haken li,.cta,.logobox').forEach(el => {
         const r = el.getBoundingClientRect();
         if (r.top < safe[0] - 1 || r.bottom > safe[1] + 1 || r.left < 0 || r.right > W) out.push(el.className + '@' + Math.round(r.top) + '-' + Math.round(r.bottom) + '/' + Math.round(r.left) + '-' + Math.round(r.right));
       });
       const bw = document.querySelector('.balken b').getBoundingClientRect(); if (bw.right > W - 4) out.push('Stellenwort abgeschnitten');
       const st = document.querySelector('.stack, .qtext'), hk = document.querySelector('.hook');
-      const lg = document.querySelector('.logobox').getBoundingClientRect(), sk = document.querySelector('.sticker').getBoundingClientRect();
-      const hr = hk.getBoundingClientRect();
-      if (!document.querySelector('.qtext') && hr.top < Math.max(lg.bottom, sk.bottom) + 10) out.push('Hook kollidiert mit Logo/Sticker');
+      const lg = document.querySelector('.logobox').getBoundingClientRect(), hr = hk.getBoundingClientRect();
+      if (!document.querySelector('.qtext') && hr.top < lg.bottom + 10) out.push('Hook kollidiert mit Logo');
       return out;
     }, [f.safe, f.w]);
     if (check.length) probleme.push(datei + ': ' + [...new Set(check)].join(', '));
@@ -253,6 +273,8 @@ z = zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_STORED)
 for f in sys.argv[2:]: z.write(os.path.join(os.path.dirname(sys.argv[1]), f), f)
 z.close()`, zip, ...dateien]);
     console.log('✓ creatives-jit-electronic.zip');
+    fs.writeFileSync(path.join(HERE, 'index.html'), galerie(dateien));
+    console.log('✓ index.html (Download-Seite)');
   }
   console.log(`\n${dateien.length} Creatives gerendert.`);
   if (probleme.length) { console.log('\nPRÜFEN:\n' + probleme.join('\n')); process.exitCode = 1; }
