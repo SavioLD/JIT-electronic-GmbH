@@ -5,13 +5,14 @@ Einfach alle Fotos und Logo-Dateien in diesen Ordner (bilder/) hochladen.
 Dateinamen sind egal – die Zuordnung (Hero, Creatives) wird danach im
 Code eingetragen.
 
-Was die Seite schon jetzt automatisch erkennt:
+Aktuell nutzt der Hero Fotos von jit-electronic.de (bilder/website/,
+Zuordnung in index.html unter HERO_IMG). Eigene, höher aufgelöste Fotos
+können jederzeit ergänzt und dort eingetragen werden.
+
+Automatisch erkannt wird:
 
   bilder/logo.png                   Original-Logo in hoher Auflösung
                                     (hat Vorrang vor bilder/jit-logo.png)
-  bilder/hero.jpg                   Hero-Bild allgemein
-  bilder/hero-kabelkonfektion.jpg   Hero bei ?stelle=kabelkonfektion
-  bilder/hero-vergusstechnik.jpg    Hero bei ?stelle=vergusstechnik
 
 Hero-Fotos: Querformat, mind. ~1600 px breit, Motiv eher rechts –
 links liegt die Textfläche.

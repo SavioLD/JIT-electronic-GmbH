@@ -105,6 +105,8 @@ img{max-width:100%;display:block}
   linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/34px 34px,
   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/34px 34px}
 .hero__media.has-photo::before{display:none}
+/* Mit Foto: links kräftig abdunkeln, damit der Text auf jedem Motiv lesbar bleibt */
+.hero__media.has-photo::after{background:linear-gradient(90deg,rgba(20,31,40,.9) 0%,rgba(20,31,40,.78) 36%,rgba(20,31,40,.32) 60%,rgba(20,31,40,.06) 100%)}
 .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,31,40,.4),transparent 60%)}
 .hero .shell{position:relative;z-index:1}
 .hero__inner{position:relative;display:flex;min-height:580px}
@@ -129,7 +131,7 @@ img{max-width:100%;display:block}
   .hero__inner{min-height:0}
   .hero__panel{flex:1 1 100%;max-width:none;padding:100px 22px 46px}
   .hero__panel::before{inset:0 -18px;width:auto;border-radius:0;background:linear-gradient(180deg,rgba(20,31,40,.82) 0%,rgba(28,42,53,.9) 100%)}
-  .hero__media::after{background:linear-gradient(180deg,rgba(20,31,40,.2),rgba(20,31,40,.55))}
+  .hero__media::after,.hero__media.has-photo::after{background:linear-gradient(180deg,rgba(20,31,40,.2),rgba(20,31,40,.55))}
 }
 
 /* ---------- trust band ---------- */
@@ -783,13 +785,14 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d5dee5}
   loadLogo(document.getElementById("logoFooter"), LOGOS);
 
   /* ---------- Hero-Foto ----------
-     Je Stelle ein eigenes Bild; ohne Deeplink das allgemeine. Fehlt eine
-     Datei, bleibt der blau-graue Verlauf mit Raster stehen – nie ein
-     kaputtes Bild. */
+     Je Stelle ein eigenes Bild; ohne Deeplink das allgemeine. Fotos von
+     jit-electronic.de (bilder/website/). "pos" = Bildausschnitt, damit das
+     Motiv rechts neben der Textfläche liegt. Fehlt eine Datei, bleibt der
+     blau-graue Verlauf mit Raster stehen – nie ein kaputtes Bild. */
   var HERO_IMG = {
-    "":                "bilder/hero.jpg",
-    "kabelkonfektion": "bilder/hero-kabelkonfektion.jpg",
-    "vergusstechnik":  "bilder/hero-vergusstechnik.jpg"
+    "":                { src:"bilder/website/C2A0193.jpg", pos:"70% 40%" },  // Fertigung, Team im Hintergrund
+    "kabelkonfektion": { src:"bilder/website/DSC1813.jpg", pos:"80% 50%" },  // konfektionierte Leitungen
+    "vergusstechnik":  { src:"bilder/website/64A2461.jpg", pos:"70% 50%" }   // vergossene Steckverbinder
   };
   function setHeroBild(key){
     var media = document.getElementById("heroMedia");
@@ -797,9 +800,9 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d5dee5}
     (function tryNext(i){
       if (i >= cands.length) return;
       var probe = new Image();
-      probe.onload  = function(){ media.style.backgroundImage = "url('" + cands[i] + "')"; media.classList.add("has-photo"); };
+      probe.onload  = function(){ media.style.backgroundImage = "url('" + cands[i].src + "')"; media.style.backgroundPosition = cands[i].pos; media.classList.add("has-photo"); };
       probe.onerror = function(){ tryNext(i+1); };
-      probe.src = cands[i];
+      probe.src = cands[i].src;
     })(0);
   }
 

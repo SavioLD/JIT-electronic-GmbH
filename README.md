@@ -176,7 +176,34 @@ Die Feldnamen folgen der Konvention der bestehenden Lead-Table-Anbindungen
 derselben Agentur (`vorname`, `nachname`, `telefon`, `email` als
 Standardfelder, alles Weitere als Zusatzfelder).
 
+## Bildmaterial
+
+Die Fotos in `bilder/website/` stammen von jit-electronic.de (eigene
+Fertigungsfotos, unverändert in Originalgröße; Stock-Bilder, Hersteller-Logos
+und Produktfotos wurden bewusst nicht übernommen).
+
+| Datei | Motiv | verwendet für |
+|-------|-------|---------------|
+| `C2A0193.jpg` | Fertigung, Zuführtopf, Team im Hintergrund | Hero allgemein |
+| `DSC1813.jpg` | konfektionierte Leitungen mit Steckern | Hero `?stelle=kabelkonfektion` |
+| `64A2461.jpg` | vergossene Steckverbinder | Hero `?stelle=vergusstechnik` |
+| `Kabelkonfektion_DSC1816.jpg`, `64A2586.jpg`, `C2A9828.jpg`, `DSC1787.jpg`, `DSC1670.jpg`, `C2A0198.jpg`, `C2A0211.jpg`, `C2A0227.jpg`, `C2A9860.jpg` | Kabelkonfektion (Abisolieren, Crimpen, Automaten, Leitungen) | Reserve / Creatives |
+| `Verguss_64A2465.jpg`, `VERGUSS_1.jpg`, `VERGUSS_2.jpg` | Vergusstechnik (Detail, vergossene Baugruppen) | Reserve / Creatives |
+| `DSC1649.jpg`, `DSC1827.jpg`, `C2A0007.jpg`, `DSC1717.jpg` | Montage, Mikroskop-Prüfung, Baugruppen | Reserve / Creatives |
+
+Zuordnung und Bildausschnitt stehen in `index.html` unter `HERO_IMG`
+(`pos` = `background-position`). Mit Foto dunkelt der Hero links stärker ab,
+damit der Text auf jedem Motiv lesbar bleibt.
+
+Die Website-Fotos sind nur 1000 px breit (DSC1816: 1600 px). Für die Seite
+reicht das; für große Creatives wären höher aufgelöste Originale besser.
+
 ## Noch zu prüfen
+
+- **Bildrechte:** Laut Impressum stammen die Website-Fotos von Cyrus
+  Mahmoudi (dazu einzelne Adobe-Stock-Motive, die hier nicht verwendet
+  werden). Bitte kurz bestätigen lassen, dass die Fotos auch für Karriereseite
+  und Anzeigen genutzt werden dürfen.
 
 - **Gießharze & Silikone als Pflicht bei Kabelkonfektion** – so vorgegeben,
   filtert aber stark. Falls das ein Übertrag von der Verguss-Stelle war: in
