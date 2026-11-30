@@ -188,14 +188,14 @@ und Produktfotos wurden bewusst nicht übernommen).
 |-------|-------|---------------|
 | `C2A0193.jpg` | Fertigung, Zuführtopf, Team im Hintergrund | Hero allgemein |
 | `DSC1813.jpg` | konfektionierte Leitungen mit Steckern | Hero `?stelle=kabelkonfektion` |
-| `64A2461.jpg` | vergossene Steckverbinder | Hero `?stelle=vergusstechnik`, Galerie, Creatives Verguss „Job“ |
-| `Kabelkonfektion_DSC1816.jpg` | Abisolieren/Crimpen mit dem Stripper-Crimper | Stellenkarte Kabelkonfektion, Creatives Kabel „Job“ |
+| `64A2461.jpg` | vergossene Steckverbinder | Hero `?stelle=vergusstechnik`, Galerie, Creatives Verguss „Stelle“ |
+| `Kabelkonfektion_DSC1816.jpg` | Abisolieren/Crimpen mit dem Stripper-Crimper | Stellenkarte Kabelkonfektion, Creatives Kabel „Stelle“ |
 | `VERGUSS_2.jpg` | vergossene Gehäuse mit Steckverbindern | Stellenkarte Vergusstechnik, Creatives Verguss „Check“ |
-| `C2A0227.jpg` | Schneid-Klemm-Technik am Halbautomaten | Galerie (groß), Creatives Kabel „Wechsel“ |
+| `C2A0227.jpg` | Schneid-Klemm-Technik am Halbautomaten | Galerie (groß), Creatives Kabel „Benefits“ |
 | `64A2586.jpg` | Präzisionsarbeit von Hand | Galerie, Creatives Kabel „Check“ |
 | `C2A0198.jpg` | Halbautomat | Galerie |
 | `DSC1827.jpg` | Prüfung am Mikroskop | Galerie |
-| `Verguss_64A2465.jpg` | Kontakte im Verguss (Detail) | Creatives Verguss „Wechsel“ |
+| `Verguss_64A2465.jpg` | Kontakte im Verguss (Detail) | Creatives Verguss „Benefits“ |
 | `C2A9828.jpg`, `DSC1787.jpg`, `DSC1670.jpg`, `C2A0211.jpg`, `C2A9860.jpg`, `VERGUSS_1.jpg`, `DSC1649.jpg`, `C2A0007.jpg`, `DSC1717.jpg` | weitere Fertigungsmotive | Reserve |
 
 Zuordnung und Bildausschnitt stehen in `index.html` unter `HERO_IMG`
@@ -230,13 +230,16 @@ Gestaltet komplett im Auftritt von **Fachkräfte Kompass**
 
 | Motiv | Ansatz |
 |-------|--------|
-| `1-job` | Stelle direkt + Benefits, schwebende Karten „Neuer Job“ / „In 60 Sek. beworben“ |
-| `2-check` | Qualifizierer: die K.-o.-Kriterien als Haken – „Dann bist du gemeint.“ |
-| `3-wechsel` | FK-Einstieg „Dein Job passt nicht mehr?“ + Benefit-Kacheln |
+| `1-stelle` | „Wir suchen dich!“ – Stellentitel als Hauptaussage (riesig „Kabelkonfektion“ / „Vergusstechnik“), Benefits als weiße Karten, großer CTA |
+| `2-benefits` | „Deine Vorteile als …“ – die vier Benefits groß als Liste, Stelle im hellblauen Banner |
+| `3-check` | Qualifizierer: großer Stellentitel + K.-o.-Kriterien als grüne Haken + Benefits – filtert auf Qualität statt Masse |
+
+Alle Motive tragen den grünen „In nur 60 Sek. bewerben“-Sticker (FK-Grün)
+und unter dem CTA „Ohne Lebenslauf · Ohne Anschreiben“.
 
 | Format | Größe | Hinweis |
 |--------|-------|---------|
-| `story` | 1080 × 1920 | Text/Logo nur zwischen 270 px und 1536 px (Meta-Safe-Zones); das Foto läuft randlos oben |
+| `story` | 1080 × 1920 | Text/Logo/Sticker nur zwischen 270 px und 1536 px (Meta-Safe-Zones); das Foto läuft randlos oben, das FK-Logo sitzt auf einer dunklen Plakette |
 | `post` | 1080 × 1350 | 4:5 Feed |
 | `quer` | 1200 × 628 | 1,91:1 Feed/Link-Anzeige |
 
