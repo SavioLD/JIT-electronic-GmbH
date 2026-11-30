@@ -6,13 +6,15 @@ Ausgeschriebene Stellen – und ausschließlich diese zwei:
 - **Fertigungsmitarbeiter/in Kabelkonfektion (m/w/d)**
 - **Fertigungsmitarbeiter/in Vergusstechnik (m/w/d)**
 
-Aufbau 1:1 nach der ALWA-Karriereseite (Topbar · Hero · Trust-Band ·
-Offene Stellen · Benefits · Ablauf · Mid-CTA · Bewerbung · FAQ · Footer).
+Aufbau nach der ALWA-Karriereseite (Topbar · Hero · Trust-Band ·
+Offene Stellen · Benefits · Ablauf · Mid-CTA · Bewerbung · FAQ · Footer),
+ergänzt um Fotos in den Stellenkarten und die Galerie „Einblicke“.
 
 ## Inhalt
 
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt nötig)
 - `bilder/` – Logo und Fotos (siehe `bilder/HIER-BILDER-ABLEGEN.txt`)
+- `creatives/` – Meta-Ads-Creatives im Namen von Fachkräfte Kompass + Werbetexte (siehe unten)
 - `.nojekyll` – sorgt dafür, dass GitHub Pages die Dateien 1:1 ausliefert
 
 ## Live
@@ -186,10 +188,15 @@ und Produktfotos wurden bewusst nicht übernommen).
 |-------|-------|---------------|
 | `C2A0193.jpg` | Fertigung, Zuführtopf, Team im Hintergrund | Hero allgemein |
 | `DSC1813.jpg` | konfektionierte Leitungen mit Steckern | Hero `?stelle=kabelkonfektion` |
-| `64A2461.jpg` | vergossene Steckverbinder | Hero `?stelle=vergusstechnik` |
-| `Kabelkonfektion_DSC1816.jpg`, `64A2586.jpg`, `C2A9828.jpg`, `DSC1787.jpg`, `DSC1670.jpg`, `C2A0198.jpg`, `C2A0211.jpg`, `C2A0227.jpg`, `C2A9860.jpg` | Kabelkonfektion (Abisolieren, Crimpen, Automaten, Leitungen) | Reserve / Creatives |
-| `Verguss_64A2465.jpg`, `VERGUSS_1.jpg`, `VERGUSS_2.jpg` | Vergusstechnik (Detail, vergossene Baugruppen) | Reserve / Creatives |
-| `DSC1649.jpg`, `DSC1827.jpg`, `C2A0007.jpg`, `DSC1717.jpg` | Montage, Mikroskop-Prüfung, Baugruppen | Reserve / Creatives |
+| `64A2461.jpg` | vergossene Steckverbinder | Hero `?stelle=vergusstechnik`, Galerie, Creatives Verguss „Job“ |
+| `Kabelkonfektion_DSC1816.jpg` | Abisolieren/Crimpen mit dem Stripper-Crimper | Stellenkarte Kabelkonfektion, Creatives Kabel „Job“ |
+| `VERGUSS_2.jpg` | vergossene Gehäuse mit Steckverbindern | Stellenkarte Vergusstechnik, Creatives Verguss „Check“ |
+| `C2A0227.jpg` | Schneid-Klemm-Technik am Halbautomaten | Galerie (groß), Creatives Kabel „Wechsel“ |
+| `64A2586.jpg` | Präzisionsarbeit von Hand | Galerie, Creatives Kabel „Check“ |
+| `C2A0198.jpg` | Halbautomat | Galerie |
+| `DSC1827.jpg` | Prüfung am Mikroskop | Galerie |
+| `Verguss_64A2465.jpg` | Kontakte im Verguss (Detail) | Creatives Verguss „Wechsel“ |
+| `C2A9828.jpg`, `DSC1787.jpg`, `DSC1670.jpg`, `C2A0211.jpg`, `C2A9860.jpg`, `VERGUSS_1.jpg`, `DSC1649.jpg`, `C2A0007.jpg`, `DSC1717.jpg` | weitere Fertigungsmotive | Reserve |
 
 Zuordnung und Bildausschnitt stehen in `index.html` unter `HERO_IMG`
 (`pos` = `background-position`). Mit Foto dunkelt der Hero links stärker ab,
@@ -197,6 +204,55 @@ damit der Text auf jedem Motiv lesbar bleibt.
 
 Die Website-Fotos sind nur 1000 px breit (DSC1816: 1600 px). Für die Seite
 reicht das; für große Creatives wären höher aufgelöste Originale besser.
+
+Alle Bildflächen auf der Seite haben ein festes Seitenverhältnis
+(`aspect-ratio` + `width`/`height`) – nachladende Bilder verschieben nichts,
+das Formular bleibt beim Durchklicken ruhig.
+
+## Creatives (Meta Ads) – im Namen von Fachkräfte Kompass
+
+Gestaltet komplett im Auftritt von **Fachkräfte Kompass**
+(der-fachkraefte-kompass.com), mit Fotos von JIT:
+
+- **Logo:** `creatives/marke/fk-logo.svg` – Original-SVG der FK-Website,
+  Pfade unverändert, einfarbig weiß über `currentColor` (wie im dunklen Kopf
+  der FK-Seite)
+- **Schrift:** Plus Jakarta Sans (`creatives/fonts/`, identische Datei wie auf
+  der FK-Website)
+- **Farben:** FK-Palette – Navy `#0F1B2D`, Blau `#2B59C3`, Hellblau `#7FA2F0`,
+  Grün `#5BD69A` (Live-Punkt)
+- **Stil:** Pill-Label, Headline weiß + hellblau, Kompass-Orbits, Foto mit
+  versetztem Rahmen, schwebende Info-Karten, hellblauer CTA
+- **Arbeitgeber** wird in den Creatives nicht genannt (Absender ist FK); der
+  Name steht auf der Karriereseite
+
+**18 Dateien** = 2 Stellen × 3 Motive × 3 Formate:
+
+| Motiv | Ansatz |
+|-------|--------|
+| `1-job` | Stelle direkt + Benefits, schwebende Karten „Neuer Job“ / „In 60 Sek. beworben“ |
+| `2-check` | Qualifizierer: die K.-o.-Kriterien als Haken – „Dann bist du gemeint.“ |
+| `3-wechsel` | FK-Einstieg „Dein Job passt nicht mehr?“ + Benefit-Kacheln |
+
+| Format | Größe | Hinweis |
+|--------|-------|---------|
+| `story` | 1080 × 1920 | Text/Logo nur zwischen 270 px und 1536 px (Meta-Safe-Zones); das Foto läuft randlos oben |
+| `post` | 1080 × 1350 | 4:5 Feed |
+| `quer` | 1200 × 628 | 1,91:1 Feed/Link-Anzeige |
+
+Dateiname: `<stelle>-<nr>-<motiv>-<format>.png`
+
+Neu rendern (z. B. nach Text- oder Fotowechsel):
+
+```bash
+node creatives/build.cjs
+```
+
+Das Skript prüft beim Rendern automatisch, dass kein Text aus dem Format
+oder aus der Story-Safe-Zone ragt, und meldet Auffälligkeiten.
+
+Werbetexte: `creatives/werbetexte.md` – je Stelle 3 Varianten (Benefit /
+Berufsbild / Problem-Lösung), mit jedem Creative kombinierbar.
 
 ## Noch zu prüfen
 
