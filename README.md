@@ -223,18 +223,18 @@ Gestaltet komplett im Auftritt von **Fachkräfte Kompass**
 - **Arbeitgeber** wird in den Creatives nicht genannt (Absender ist FK); der
   Name steht auf der Karriereseite
 
-**12 Dateien** = 2 Stellen × 2 Varianten × 3 Formate. Schlicht in den
+**6 Dateien** = 2 Stellen × 3 Formate. Schlicht in den
 Fachkräfte-Kompass-Farben (Navy, Blau, Hellblau, Weiß): großes JIT-Foto ·
-Hook in Versalien · schräger blauer Balken mit der Stelle · 3 Benefits als
-hellblaue Haken · hellblauer Button „Jetzt in 60 Sek. bewerben“.
+Hook „WIR SUCHEN DICH!“ · schräger blauer Balken mit der Stelle · 3 Benefits
+als hellblaue Haken · hellblauer Button „Jetzt in 60 Sek. bewerben“.
 
-| Variante | Hook | Foto Kabelkonfektion / Vergusstechnik |
-|----------|------|----------------------------------------|
-| `1-wir-suchen-dich` | WIR SUCHEN DICH! | `Kabelkonfektion_DSC1816` / `64A2461` |
-| `2-gleitzeit` | DEIN NEUER JOB MIT GLEITZEIT! | `C2A9828` / `Verguss_64A2465` |
+| Datei | Foto |
+|-------|------|
+| `kabelkonfektion-story.png` / `-post.png` / `-quer.png` | `Kabelkonfektion_DSC1816` |
+| `vergusstechnik-story.png` / `-post.png` / `-quer.png` | `64A2461` |
 
 **Ansehen & herunterladen:** `https://saviold.github.io/JIT-electronic-GmbH/creatives/`
-(alle Bilder, Download je Datei, ZIP mit allen 12 Dateien:
+(alle Bilder, Download je Datei, ZIP mit allen 6 Dateien:
 `creatives/creatives-jit-electronic.zip`).
 
 Die Website-Fotos werden für die Creatives hochwertig vergrößert (Lanczos +
@@ -247,7 +247,7 @@ die Originale in `bilder/website/` bleiben unverändert.
 | `post` | 1080 × 1350 | 4:5 Feed |
 | `quer` | 1200 × 628 | 1,91:1 Feed/Link-Anzeige |
 
-Dateiname: `<stelle>-<nr>-<motiv>-<format>.png`
+Dateiname: `<stelle>-<format>.png`
 
 Neu rendern (z. B. nach Text- oder Fotowechsel):
 

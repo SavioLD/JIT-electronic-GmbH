@@ -75,12 +75,10 @@ const STELLEN = [
   { key:'kabelkonfektion', stelle:'Kabelkonfektion',
     motive:[
       { key:'wir-suchen-dich', hook:['Wir suchen', 'dich!'],          f:'Kabelkonfektion_DSC1816.jpg', pos:'40% 45%' },
-      { key:'gleitzeit',       hook:['Dein neuer Job', 'mit Gleitzeit!'], f:'C2A9828.jpg',              pos:'60% 50%' },
     ] },
   { key:'vergusstechnik', stelle:'Vergusstechnik',
     motive:[
       { key:'wir-suchen-dich', hook:['Wir suchen', 'dich!'],          f:'64A2461.jpg',         pos:'55% 50%' },
-      { key:'gleitzeit',       hook:['Dein neuer Job', 'mit Gleitzeit!'], f:'Verguss_64A2465.jpg', pos:'50% 40%' },
     ] }
 ];
 
@@ -187,9 +185,9 @@ function galerie(dateien) {
   const FMT = { story:'Story · 1080×1920', post:'Post · 1080×1350', quer:'Querformat · 1200×628' };
   const esc = (t) => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const sec = STELLEN.map(s => `<section><h2>Fertigungsmitarbeiter/in ${s.stelle} (m/w/d)</h2>` + s.motive.map((m, i) => {
-    const cells = Object.keys(FORMATE).map(fm => { const fn = `${s.key}-${i + 1}-${m.key}-${fm}.png`;
+    const cells = Object.keys(FORMATE).map(fm => { const fn = s.motive.length === 1 ? `${s.key}-${fm}.png` : `${s.key}-${i + 1}-${m.key}-${fm}.png`;
       return dateien.includes(fn) ? `<figure class="c ${fm}"><a href="${fn}" target="_blank" rel="noopener"><img src="${fn}" alt="${esc(s.stelle)} – ${FMT[fm]}" loading="lazy"></a><figcaption><span>${FMT[fm]}</span><a class="dl" href="${fn}" download>Download</a></figcaption></figure>` : ''; }).join('');
-    return `<h3>Variante ${i + 1}: „${m.hook.join(' ')}“</h3><div class="row">${cells}</div>`; }).join('') + `</section>`).join('');
+    return `<div class="row">${cells}</div>`; }).join('') + `</section>`).join('');
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Creatives Download</title><style>
 :root{--bg:#F6F7F9;--card:#fff;--ink:#0F1B2D;--mute:#4A5568;--line:#DDE2E9;--accent:#2B59C3;--btn:#7FA2F0}
@@ -219,7 +217,7 @@ ${sec}</div></body></html>`;
   const browser = await chromium.launch();
   const probleme = [], dateien = [];
   for (const s of STELLEN) for (const [mi, m] of s.motive.entries()) for (const fmt of Object.keys(FORMATE)) {
-    const datei = `${s.key}-${mi + 1}-${m.key}-${fmt}.png`;
+    const datei = s.motive.length === 1 ? `${s.key}-${fmt}.png` : `${s.key}-${mi + 1}-${m.key}-${fmt}.png`;
     if (FILTER && !datei.includes(FILTER)) continue;
     const f = FORMATE[fmt];
     fs.writeFileSync(TMP, html(fmt, s, m));
