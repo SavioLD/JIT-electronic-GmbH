@@ -3,6 +3,11 @@
 Je Stelle ein eigenes Formular. Abgefragt werden **nur K.-o.-Kriterien**
 (Pflicht-Anforderungen der Stelle), jeweils mit **Ja / Nein**.
 
+Vorab in **Einstellungen** (oben rechts im Formular-Editor): Sprache **Deutsch**
+(sonst erscheinen „Continue“, „Full name“ usw. auf Englisch), Teilen **Eingeschränkt**.
+In den Kontaktfeldern **„Vollständiger Name“ entfernen** und stattdessen
+**Vorname** und **Nachname** einzeln hinzufügen.
+
 Wichtig: Meta-Formulare können bei „Nein“ nicht abbrechen. Leads mit
 mindestens einem „Nein“ kommen trotzdem an und müssen aussortiert werden
 (Filter in der Lead Table oder vor dem Anruf).
