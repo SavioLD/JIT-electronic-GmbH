@@ -132,6 +132,9 @@ je Viewport sechs Wege (beide Stellen mit/ohne Deeplink, zwei K.-o.-Abbrüche):
 
 ## Lead Table
 
+
+**Seit 17.12.2026:** Bewerbungen gehen nicht mehr direkt an die Lead Table, sondern zuerst an den Ländle Kompass (Adresse je Stelle in `index.html`, dort unter „Stelle → Einrichtung“ zu sehen). Erst nach der Prüfung im Kompass gehen sie an den Kunden bzw. in die Lead Table. Der Text unten beschreibt die frühere direkte Anbindung.
+
 Jede Stelle hat ihre **eigene Kachel**; die URL steht beim jeweiligen
 `JOBS`-Eintrag unter `webhook`.
 
